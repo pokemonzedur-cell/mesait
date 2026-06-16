@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Интерьер-дизайн | Портфолио</title>
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        :root {
+            --primary: #2c3e50;
+            --secondary: #b8946a;
+            --secondary-light: #d4b48c;
+            --bg: #faf8f5;
+            --bg-white: #ffffff;
+            --text: #2c3e50;
+            --text-light: #7a8a9e;
+            --shadow: 0 8px 30px rgba(0,0,0,0.08);
+            --radius: 16px;
+            --transition: 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
+        }
+        html { scroll-behavior:smooth; }
+        body { font-family:'Segoe UI',system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; overflow-x:hidden; }
+        a { text-decoration:none; color:inherit; }
+        img { max-width:100%; display:block; }
+        .container { max-width:1240px; margin:0 auto; padding:0 24px; }
+
+        /* ===== HEADER ===== */
+        header {
+            position:fixed; top:0; left:0; right:0; z-index:1000;
+            padding:16px 0;
+            background:rgba(255,255,255,0.85);
+            backdrop-filter:blur(16px);
+            box-shadow:0 1px 20px rgba(0,0,0,0.04);
+            transition:var(--transition);
+        }
+        header .container { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+        .logo { font-size:22px; font-weight:700; letter-spacing:-0.5px; color:var(--primary); }
+        .logo span { color:var(--secondary); }
+        .nav-right { display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+        .nav-socials { display:flex; align-items:center; gap:8px; }
+        .nav-socials a {
+            display:inline-flex; align-items:center; justify-content:center;
+            width:34px; height:34px; border-radius:50%; background:var(--bg);
+            transition:var(--transition); color:var(--primary);
+        }
+        .nav-socials a:hover { background:var(--secondary); color:#fff; transform:translateY(-2px); }
+        .nav-socials a svg { width:18px; height:18px; fill:currentColor; }
+        .nav-links { display:flex; align-items:center; gap:12px; }
+        .nav-links a { font-size:0.95rem; font-weight:500; color:var(--text-light); transition:var(--transition); }
+        .nav-links a:hover { color:var(--secondary); }
+        .nav-admin-link {
+            font-size:0.8rem; color:#aaa; transition:var(--transition);
+            background:none; border:none; cursor:pointer; padding:4px 8px; border-radius:4px;
+        }
+        .nav-admin-link:hover { color:var(--text-light); background:rgba(0,0,0,0.03); }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height:100vh; display:flex; align-items:center; padding:120px 0 80px;
+            background:linear-gradient(145deg,#faf8f5 0%,#f0ebe4 100%);
+            position:relative; overflow:hidden;
+        }
+        .hero::before {
+            content:''; position:absolute; top:-40%; right:-20%; width:70%; height:140%;
+            background:radial-gradient(ellipse, rgba(184,148,106,0.08) 0%, transparent 70%);
+            pointer-events:none;
+        }
+        .hero .container { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; position:relative; z-index:1; }
+        .hero-content h1 {
+            font-size:clamp(2.6rem,6vw,4.8rem); font-weight:700; line-height:1.1;
+            letter-spacing:-1.5px; color:var(--primary); margin-bottom:20px;
+        }
+        .hero-content h1 .highlight { color:var(--secondary); position:relative; }
+        .hero-content h1 .highlight::after {
+            content:''; position:absolute; bottom:4px; left:0; right:0; height:6px;
+            background:rgba(184,148,106,0.25); border-radius:4px;
+        }
+        .hero-content p { font-size:1.2rem; color:var(--text-light); max-width:480px; margin-bottom:32px; line-height:1.8; }
+        .hero-cta {
+            display:inline-flex; align-items:center; gap:12px; padding:14px 36px;
+            background:var(--primary); color:#fff; border-radius:50px;
+            font-weight:600; font-size:1rem; transition:var(--transition); border:none; cursor:pointer;
+        }
+        .hero-cta:hover { background:var(--secondary); transform:translateY(-3px); box-shadow:0 12px 32px rgba(184,148,106,0.3); }
+        .hero-image .placeholder {
+            width:100%; max-width:500px; aspect-ratio:1/1.1;
+            background:linear-gradient(135deg,#e8ddd0,#d4c4b4); border-radius:30px;
+            display:flex; align-items:center; justify-content:center; overflow:hidden;
+            box-shadow:0 30px 60px rgba(0,0,0,0.06);
+        }
+        .hero-image .placeholder img { width:100%; height:100%; object-fit:cover; border-radius:30px; }
+        .float-shape {
+            position:absolute; border-radius:50%; background:rgba(184,148,106,0.06);
+            animation:float 8s ease-in-out infinite; pointer-events:none;
+        }
+        .float-shape:nth-child(1) { width:300px; height:300px; top:10%; left:-5%; animation-delay:0s; }
+        .float-shape:nth-child(2) { width:200px; height:200px; bottom:10%; right:-3%; animation-delay:-3s; background:rgba(184,148,106,0.04); }
+        @keyframes float {
+            0%,100% { transform:translate(0,0) scale(1); }
+            33% { transform:translate(10px,-20px) scale(1.02); }
+            66% { transform:translate(-10px,10px) scale(0.98); }
+        }
+
+        .section-title { font-size:clamp(2rem,4vw,3rem); font-weight:700; letter-spacing:-1px; margin-bottom:12px; color:var(--primary); }
+        .section-subtitle { color:var(--text-light); font-size:1.1rem; margin-bottom:40px; }
+        .section-divider { width:60px; height:4px; background:var(--secondary); border-radius:4px; margin-bottom:32px; }
+
+        .portfolio { padding:80px 0 100px; }
+        .filter-bar { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:48px; }
+        .filter-btn {
+            padding:8px 24px; border-radius:50px; border:1.5px solid #e0d6cc;
+            background:transparent; font-size:0.95rem; font-weight:500; color:var(--text-light);
+            cursor:pointer; transition:var(--transition);
+        }
+        .filter-btn:hover { border-color:var(--secondary); color:var(--primary); }
+        .filter-btn.active { background:var(--primary); color:#fff; border-color:var(--primary); }
+        .portfolio-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:32px; }
+        .portfolio-item {
+            background:var(--bg-white); border-radius:var(--radius); overflow:hidden;
+            box-shadow:var(--shadow); transition:var(--transition); cursor:pointer;
+        }
+        .portfolio-item:hover { transform:translateY(-8px); box-shadow:0 20px 50px rgba(0,0,0,0.10); }
+        .portfolio-item .image-wrap { position:relative; overflow:hidden; aspect-ratio:4/3; background:#e8ddd0; }
+        .portfolio-item .image-wrap img { width:100%; height:100%; object-fit:cover; transition:var(--transition); }
+        .portfolio-item:hover .image-wrap img { transform:scale(1.04); }
+        .portfolio-item .image-wrap .category-badge {
+            position:absolute; top:16px; right:16px; padding:4px 16px; border-radius:50px;
+            background:rgba(44,62,80,0.85); backdrop-filter:blur(4px); color:#fff;
+            font-size:0.75rem; font-weight:600; letter-spacing:0.3px; text-transform:uppercase;
+        }
+        .portfolio-item .info { padding:20px 24px 24px; }
+        .portfolio-item .info h3 { font-size:1.15rem; font-weight:600; margin-bottom:6px; }
+        .portfolio-item .info p { color:var(--text-light); font-size:0.95rem; line-height:1.5; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+
+        .modal-overlay {
+            position:fixed; top:0; left:0; right:0; bottom:0;
+            background:rgba(0,0,0,0.6); backdrop-filter:blur(8px); z-index:2000;
+            display:none; align-items:center; justify-content:center; padding:24px;
+            animation:fadeIn 0.3s ease;
+        }
+        .modal-overlay.open { display:flex; }
+        @keyframes fadeIn { from{opacity:0;} to{opacity:1;} }
+        .modal-content {
+            background:var(--bg-white); border-radius:var(--radius);
+            max-width:700px; width:100%; max-height:90vh; overflow-y:auto;
+            padding:40px; position:relative; animation:slideUp 0.4s ease;
+        }
+        @keyframes slideUp { from{transform:translateY(40px); opacity:0;} to{transform:translateY(0); opacity:1;} }
+        .modal-close { position:absolute; top:16px; right:20px; background:none; border:none; font-size:28px; color:var(--text-light); cursor:pointer; transition:var(--transition); line-height:1; }
+        .modal-close:hover { color:var(--primary); transform:rotate(90deg); }
+        .modal-content .modal-image { width:100%; aspect-ratio:4/3; border-radius:12px; overflow:hidden; background:#e8ddd0; margin-bottom:20px; }
+        .modal-content .modal-image img { width:100%; height:100%; object-fit:cover; }
+        .modal-content h2 { font-size:1.8rem; margin-bottom:6px; }
+        .modal-content .modal-category { display:inline-block; padding:2px 14px; border-radius:50px; background:var(--secondary-light); color:#fff; font-size:0.8rem; font-weight:600; text-transform:uppercase; letter-spacing:0.3px; margin-bottom:16px; }
+        .modal-content .modal-desc { color:var(--text-light); line-height:1.8; }
+
+        .about { padding:80px 0; background:var(--bg-white); }
+        .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; }
+        .about-image { border-radius:var(--radius); overflow:hidden; aspect-ratio:4/3; background:#e8ddd0; box-shadow:var(--shadow); }
+        .about-image img { width:100%; height:100%; object-fit:cover; }
+        .about-text h2 { font-size:clamp(1.8rem,3vw,2.6rem); margin-bottom:16px; }
+        .about-text p { color:var(--text-light); font-size:1.05rem; line-height:1.8; margin-bottom:16px; }
+        .about-text .stats { display:flex; gap:32px; margin-top:24px; }
+        .about-text .stats .stat { text-align:center; }
+        .about-text .stats .stat .number { font-size:2rem; font-weight:700; color:var(--secondary); }
+        .about-text .stats .stat .label { font-size:0.9rem; color:var(--text-light); }
+
+        .contact { padding:80px 0 100px; background:linear-gradient(145deg,#faf8f5 0%,#f0ebe4 100%); scroll-margin-top:80px; }
+        .contact-wrapper { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:start; }
+        .contact-info h2 { font-size:clamp(1.8rem,3vw,2.6rem); margin-bottom:16px; }
+        .contact-info p { color:var(--text-light); font-size:1.05rem; line-height:1.8; margin-bottom:24px; }
+        .contact-info .social-links { display:flex; gap:14px; flex-wrap:wrap; }
+        .contact-info .social-links a { display:inline-flex; align-items:center; justify-content:center; width:48px; height:48px; border-radius:50%; background:var(--bg-white); box-shadow:var(--shadow); transition:var(--transition); color:var(--primary); }
+        .contact-info .social-links a:hover { background:var(--secondary); color:#fff; transform:translateY(-4px); box-shadow:0 12px 28px rgba(184,148,106,0.25); }
+        .contact-info .social-links a svg { width:24px; height:24px; fill:currentColor; }
+        .contact-info .contact-phone { display:block; font-size:1.2rem; font-weight:600; color:var(--primary); margin-bottom:16px; }
+        .contact-info .contact-phone a { color:var(--primary); transition:var(--transition); }
+        .contact-info .contact-phone a:hover { color:var(--secondary); }
+        .contact-form { background:var(--bg-white); padding:36px 40px; border-radius:var(--radius); box-shadow:var(--shadow); }
+        .contact-form .form-group { margin-bottom:20px; }
+        .contact-form label { display:block; font-weight:600; font-size:0.9rem; margin-bottom:6px; color:var(--primary); }
+        .contact-form input, .contact-form textarea { width:100%; padding:12px 16px; border:1.5px solid #e8e0d8; border-radius:12px; font-size:1rem; font-family:inherit; transition:var(--transition); background:var(--bg); color:var(--text); }
+        .contact-form input:focus, .contact-form textarea:focus { outline:none; border-color:var(--secondary); box-shadow:0 0 0 4px rgba(184,148,106,0.10); }
+        .contact-form textarea { resize:vertical; min-height:120px; }
+        .contact-form button { padding:14px 40px; background:var(--primary); color:#fff; border:none; border-radius:50px; font-size:1rem; font-weight:600; cursor:pointer; transition:var(--transition); width:100%; }
+        .contact-form button:hover { background:var(--secondary); transform:translateY(-2px); box-shadow:0 12px 32px rgba(184,148,106,0.25); }
+        .form-success { display:none; padding:16px; background:#e6f7e6; border-radius:12px; color:#2d7a2d; text-align:center; margin-top:12px; }
+        .form-success.show { display:block; }
+
+        footer { padding:32px 0; background:var(--primary); color:rgba(255,255,255,0.7); text-align:center; font-size:0.9rem; }
+        footer .container { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
+        footer a { color:rgba(255,255,255,0.7); transition:var(--transition); }
+        footer a:hover { color:#fff; }
+
+        /* ADMIN STYLES */
+        .admin-login-box, .admin-dashboard {
+            max-width:700px; margin:40px auto; background:var(--bg-white); padding:40px; border-radius:var(--radius); box-shadow:var(--shadow);
+        }
+        .admin-login-box h2, .admin-dashboard h2 { margin-bottom:20px; color:var(--primary); }
+        .admin-login-box label, .admin-dashboard label { display:block; font-weight:600; font-size:0.9rem; margin-top:16px; margin-bottom:6px; color:var(--primary); }
+        .admin-login-box input, .admin-dashboard input, .admin-dashboard select, .admin-dashboard textarea {
+            width:100%; padding:10px 14px; border:1.5px solid #e8e0d8; border-radius:10px;
+            font-size:0.95rem; font-family:inherit; transition:var(--transition); background:var(--bg); color:var(--text);
+        }
+        .admin-dashboard textarea { min-height:80px; resize:vertical; }
+        .admin-login-box input:focus, .admin-dashboard input:focus, .admin-dashboard select:focus, .admin-dashboard textarea:focus {
+            outline:none; border-color:var(--secondary); box-shadow:0 0 0 4px rgba(184,148,106,0.08);
+        }
+        .admin-login-box button, .admin-dashboard button {
+            margin-top:20px; padding:12px 30px; background:var(--primary); color:#fff; border:none;
+            border-radius:50px; font-weight:600; font-size:1rem; cursor:pointer; transition:var(--transition);
+        }
+        .admin-login-box button:hover, .admin-dashboard button:hover { background:var(--secondary); transform:translateY(-2px); box-shadow:0 12px 28px rgba(184,148,106,0.25); }
+        .admin-error { color:#e74c3c; background:#fde8e8; padding:10px 16px; border-radius:8px; margin-top:12px; display:none; }
+        .admin-error.show { display:block; }
+        .admin-dashboard .admin-section { margin-bottom:32px; padding-bottom:28px; border-bottom:1.5px solid #eee; }
+        .admin-dashboard .admin-section:last-child { border-bottom:none; margin-bottom:0; }
+        .admin-dashboard .admin-section h3 { font-size:1.2rem; margin-bottom:16px; color:var(--primary); display:flex; align-items:center; gap:10px; }
+        .admin-dashboard .admin-section h3 .badge { font-size:0.75rem; background:var(--secondary-light); color:#fff; padding:0 12px; border-radius:20px; }
+        .admin-dashboard .admin-item { display:flex; align-items:center; gap:12px; padding:10px 12px; background:var(--bg); border-radius:10px; margin-bottom:8px; transition:var(--transition); }
+        .admin-dashboard .admin-item:hover { background:#f0ebe4; }
+        .admin-dashboard .admin-item .thumb { width:48px; height:48px; border-radius:8px; object-fit:cover; background:#e8ddd0; flex-shrink:0; }
+        .admin-dashboard .admin-item .info { flex:1; min-width:0; }
+        .admin-dashboard .admin-item .info .title { font-weight:600; font-size:0.9rem; }
+        .admin-dashboard .admin-item .info .cat { font-size:0.75rem; color:var(--text-light); }
+        .admin-dashboard .admin-item .actions { display:flex; gap:6px; flex-shrink:0; }
+        .admin-dashboard .admin-item .actions button { background:none; border:none; padding:4px 10px; border-radius:6px; cursor:pointer; font-size:0.8rem; transition:var(--transition); color:var(--text-light); margin-top:0; }
+        .admin-dashboard .admin-item .actions .edit-btn:hover { background:var(--secondary-light); color:#fff; }
+        .admin-dashboard .admin-item .actions .del-btn:hover { background:#e74c3c; color:#fff; }
+        .admin-dashboard .admin-form .form-actions { display:flex; gap:10px; margin-top:16px; flex-wrap:wrap; }
+        .admin-dashboard .admin-form .form-actions button { flex:1; min-width:120px; }
+        .admin-dashboard .admin-form .form-actions .btn-cancel { background:#eee; color:var(--text-light); }
+        .admin-dashboard .admin-form .form-actions .btn-cancel:hover { background:#ddd; transform:none; box-shadow:none; }
+        .admin-dashboard .file-input-wrap { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+        .admin-dashboard .file-input-wrap input[type="file"] { flex:1; padding:8px; border:1.5px dashed #d4c8bc; border-radius:10px; background:var(--bg); font-size:0.85rem; }
+        .admin-dashboard .file-input-wrap .or-text { color:var(--text-light); font-size:0.85rem; }
+        .admin-dashboard .file-input-wrap input[type="url"] { flex:2; min-width:140px; }
+        .admin-dashboard .image-preview { margin-top:8px; display:flex; gap:8px; flex-wrap:wrap; }
+        .admin-dashboard .image-preview img { width:60px; height:60px; object-fit:cover; border-radius:8px; border:1.5px solid #e8e0d8; }
+        .admin-dashboard .empty-state { color:var(--text-light); font-size:0.9rem; text-align:center; padding:20px 0; }
+        .admin-dashboard .admin-top-bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:30px; padding-bottom:16px; border-bottom:1.5px solid #eee; }
+        .admin-dashboard .admin-top-bar .admin-user { font-weight:600; color:var(--primary); }
+        .admin-dashboard .admin-top-bar .admin-actions { display:flex; gap:10px; }
+        .admin-dashboard .admin-top-bar .admin-actions button { margin-top:0; padding:8px 20px; font-size:0.9rem; }
+        .admin-dashboard .admin-top-bar .admin-actions .btn-logout { background:#e74c3c; }
+        .admin-dashboard .admin-top-bar .admin-actions .btn-logout:hover { background:#c0392b; }
+        .admin-dashboard .admin-top-bar .admin-actions .btn-back { background:var(--secondary-light); color:#fff; border-radius:50px; padding:8px 20px; font-weight:600; font-size:0.9rem; transition:var(--transition); text-decoration:none; display:inline-block; }
+        .admin-dashboard .admin-top-bar .admin-actions .btn-back:hover { background:var(--secondary); }
+        .cred-form { background:var(--bg); padding:20px; border-radius:var(--radius); margin-top:10px; }
+        .cred-form .form-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+        .cred-form .form-row label { margin-top:0; }
+        .cred-form .form-actions { display:flex; gap:12px; margin-top:16px; }
+        .cred-form .form-actions button { flex:1; }
+        .cred-success { display:none; padding:12px 16px; background:#e6f7e6; border-radius:8px; color:#2d7a2d; margin-top:12px; text-align:center; }
+        .cred-success.show { display:block; }
+
+        .category-list { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:16px; }
+        .category-item { display:flex; align-items:center; gap:8px; background:var(--bg); padding:6px 12px 6px 16px; border-radius:30px; border:1.5px solid #e0d6cc; transition:var(--transition); }
+        .category-item input { border:none; background:transparent; font-size:0.95rem; padding:4px 0; width:100px; color:var(--text); }
+        .category-item input:focus { outline:none; border-bottom:2px solid var(--secondary); }
+        .category-item .del-cat { background:none; border:none; color:var(--text-light); cursor:pointer; font-size:1.1rem; padding:0 4px; transition:var(--transition); margin-top:0; }
+        .category-item .del-cat:hover { color:#e74c3c; }
+        .add-category-form { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+        .add-category-form input { flex:1; min-width:150px; }
+        .add-category-form button { margin-top:0; padding:8px 20px; }
+
+        #scrollTopBtn {
+            position: fixed;
+            bottom: 120px;
+            right: calc(50% - 596px - 100px);
+            z-index: 999;
+            background: var(--secondary);
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 16px rgba(184, 148, 106, 0.3);
+            transition: var(--transition);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+        }
+        #scrollTopBtn.visible { opacity:1; visibility:visible; transform:translateY(0); }
+        #scrollTopBtn:hover { background:var(--primary); transform:translateY(-4px); box-shadow:0 8px 24px rgba(44,62,80,0.3); }
+        @media (max-width: 1280px) {
+            #scrollTopBtn { right: 30px; bottom: 100px; width: 44px; height: 44px; font-size: 20px; }
+        }
+        @media (max-width: 480px) {
+            #scrollTopBtn { right: 16px; bottom: 80px; width: 40px; height: 40px; font-size: 18px; }
+        }
+
+        @media (max-width:1024px) {
+            .hero .container { grid-template-columns:1fr; text-align:center; }
+            .hero-content p { margin-left:auto; margin-right:auto; }
+            .hero-image .placeholder { max-width:400px; margin:0 auto; }
+            .about-grid { grid-template-columns:1fr; text-align:center; }
+            .about-text .stats { justify-content:center; }
+            .contact-wrapper { grid-template-columns:1fr; }
+            .contact-info { text-align:center; }
+            .contact-info .social-links { justify-content:center; }
+            .admin-dashboard .admin-form .form-actions button { flex:1 1 100%; }
+            .cred-form .form-row { grid-template-columns:1fr; }
+        }
+        @media (max-width:768px) {
+            header .container { flex-direction:column; align-items:center; }
+            .nav-right { flex-wrap:wrap; justify-content:center; }
+            .hero { padding:140px 0 60px; min-height:auto; }
+            .hero-content h1 { font-size:2.2rem; }
+            .portfolio-grid { grid-template-columns:1fr; }
+            .filter-bar { justify-content:center; }
+            .contact-form { padding:24px 20px; }
+            .modal-content { padding:24px 20px; }
+            footer .container { flex-direction:column; text-align:center; }
+            .admin-login-box, .admin-dashboard { padding:24px 20px; margin:20px 16px; }
+            .admin-dashboard .admin-item { flex-wrap:wrap; }
+            .admin-dashboard .admin-item .actions { width:100%; justify-content:flex-end; }
+            .category-item input { width:70px; }
+        }
+        @media (max-width:480px) {
+            .hero-content h1 { font-size:1.8rem; }
+            .hero-cta { padding:12px 28px; font-size:0.9rem; }
+            .section-title { font-size:1.6rem; }
+            .portfolio-item .info { padding:16px 18px 18px; }
+        }
+        #public-page { display:block; }
+        #admin-page { display:none; min-height:100vh; background:var(--bg); padding-top:80px; }
+        body.admin-mode #public-page { display:none; }
+        body.admin-mode #admin-page { display:block; }
+        .reveal { opacity:0; transform:translateY(40px); transition:opacity 0.8s ease, transform 0.8s ease; }
+        .reveal.visible { opacity:1; transform:translateY(0); }
+        .reveal-left { opacity:0; transform:translateX(-40px); transition:opacity 0.8s ease, transform 0.8s ease; }
+        .reveal-left.visible { opacity:1; transform:translateX(0); }
+        .reveal-right { opacity:0; transform:translateX(40px); transition:opacity 0.8s ease, transform 0.8s ease; }
+        .reveal-right.visible { opacity:1; transform:translateX(0); }
+    </style>
+</head>
+<body>
+
+<!-- ===== PUBLIC PAGE ===== -->
+<div id="public-page">
+    <header>
+        <div class="container">
+            <a href="#" class="logo">Interior<span>Studio</span></a>
+            <div class="nav-right">
+                <div class="nav-socials">
+                    <a href="#" aria-label="Instagram" class="social-link" data-social="instagram"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
+                    <a href="#" aria-label="VK" class="social-link" data-social="vk"><svg viewBox="0 0 24 24"><path d="M11.5 3.5C9.3 3.5 7.7 5.1 7.7 7.3v2.2H5.5v3.4h2.2v7.2h3.4v-7.2h2.8l.5-3.4h-3.3V7.3c0-.8.6-1.4 1.4-1.4h2.1V3.5h-2.1z"/></svg></a>
+                    <a href="#" aria-label="WhatsApp" class="social-link" data-social="whatsapp"><svg viewBox="0 0 24 24"><path d="M12.032 21.965c-1.854 0-3.664-.5-5.246-1.432l-3.744 1.177 1.206-3.684A9.982 9.982 0 012.02 12.012C2.02 6.498 6.518 2 12.032 2s10.012 4.498 10.012 10.012c0 5.514-4.498 9.953-10.012 9.953zM8.478 7.63c-.302.694-.514 1.53-.282 2.354.206.724.874 1.682 1.94 2.734 1.314 1.286 2.484 1.926 3.282 2.15.758.212 1.47.112 2.03-.326.55-.432.748-1.026.814-1.382.062-.34.012-.496-.174-.722-.186-.228-.54-.556-.678-.686-.14-.13-.276-.162-.428-.056-.152.104-.628.778-.806.942-.166.154-.318.174-.556.02-.24-.154-1.014-.426-1.93-1.262-.714-.65-1.188-1.386-1.324-1.62-.138-.236-.014-.348.104-.46.106-.104.238-.274.354-.41.116-.138.156-.232.232-.388.076-.154.04-.29-.02-.404-.058-.114-.522-1.328-.708-1.802-.186-.474-.38-.398-.522-.402-.134-.004-.286-.006-.438-.006-.152 0-.398.058-.608.276-.21.218-.8.824-.8 2.008 0 1.184.81 2.316.922 2.476.112.16 1.594 2.542 3.876 3.314 2.282.772 2.282.514 2.696.48.414-.034 1.338-.574 1.526-1.126.188-.552.188-1.024.132-1.122-.056-.098-.208-.16-.436-.276-.228-.116-1.35-.684-1.558-.762-.208-.076-.36-.116-.512.116-.152.232-.594.762-.728.916-.134.154-.274.176-.502.06-.228-.116-.964-.386-1.838-1.186-.678-.62-1.132-1.384-1.264-1.618-.132-.234-.014-.364.1-.48.102-.104.226-.274.34-.416.114-.142.152-.232.214-.386.062-.154.03-.294-.016-.4-.046-.106-.498-1.25-.686-1.712-.174-.436-.35-.37-.478-.376-.118-.006-.26-.008-.398-.008z"/></svg></a>
+                    <a href="#" aria-label="Telegram" class="social-link" data-social="telegram"><svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0h-.056zm5.468 7.246c-.184.77-1.004 4.576-1.416 6.072-.18.65-.53.868-.868.89-.708.048-1.252-.468-1.94-.92-.868-.57-1.36-.928-2.204-1.488-.976-.646-.342-1.002.212-1.584.146-.152 2.676-2.452 2.726-2.66.006-.028.012-.136-.05-.192-.062-.056-.156-.036-.222-.02-.094.02-1.586 1.008-4.476 2.956-.424.29-.808.43-1.152.422-.38-.008-1.108-.214-1.65-.392-.68-.222-1.218-.34-1.17-.722.024-.198.298-.402.82-.61 2.384-1.04 4.272-1.724 5.66-2.052 2.696-.634 3.256-.744 3.622-.744.082 0 .266.018.386.13.1.094.126.224.138.328.016.14.012.334.002.47z"/></svg></a>
+                </div>
+                <div class="nav-links">
+                    <a href="#contact" class="nav-contact-link">Контакты</a>
+                    <a href="?admin=true" class="nav-admin-link">Админ</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="float-shape"></div>
+        <div class="float-shape"></div>
+        <div class="container">
+            <div class="hero-content reveal">
+                <h1>Создаём<br /><span class="highlight">интерьеры</span><br />с душой</h1>
+                <p data-editable="hero-text">Превращаем пространства в искусство. Индивидуальный подход, современные решения и внимание к деталям — для вашего идеального дома.</p>
+                <a href="#portfolio" class="hero-cta">Смотреть работы <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+            </div>
+            <div class="hero-image reveal" style="transition-delay:0.15s">
+                <div class="placeholder" id="heroImageWrap"><img id="heroImage" src="https://via.placeholder.com/500x550/e8ddd0/9a8a7a?text=Интерьер" alt="Интерьер" /></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="portfolio" id="portfolio">
+        <div class="container">
+            <div class="reveal"><div class="section-divider"></div><h2 class="section-title">Наши работы</h2><p class="section-subtitle" data-editable="portfolio-subtitle">Каждый проект — уникальная история, воплощённая в пространстве</p></div>
+            <div class="filter-bar reveal" id="filterBar"></div>
+            <div class="portfolio-grid" id="portfolioGrid"></div>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image reveal-left"><img id="aboutImage" src="https://via.placeholder.com/600x450/e8ddd0/9a8a7a?text=Дизайнер" alt="Дизайнер" /></div>
+                <div class="about-text reveal-right">
+                    <div class="section-divider"></div>
+                    <h2 data-editable="about-title">О студии</h2>
+                    <p data-editable="about-text-1">Мы — команда дизайнеров, которые создают пространства с характером. Наша философия — в гармонии эстетики и функциональности, в каждом проекте мы ищем уникальное решение, отражающее личность заказчика.</p>
+                    <p data-editable="about-text-2">С 2015 года мы реализовали более 120 проектов по всей России: от уютных квартир до престижных коммерческих интерьеров.</p>
+                    <div class="stats">
+                        <div class="stat"><div class="number" data-editable="stat-projects">120+</div><div class="label">Проектов</div></div>
+                        <div class="stat"><div class="number" data-editable="stat-years">9</div><div class="label">Лет опыта</div></div>
+                        <div class="stat"><div class="number" data-editable="stat-clients">85+</div><div class="label">Довольных клиентов</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="contact-wrapper">
+                <div class="contact-info reveal-left">
+                    <div class="section-divider"></div>
+                    <h2 data-editable="contact-title">Свяжитесь с нами</h2>
+                    <p data-editable="contact-text">Готовы обсудить ваш проект? Напишите нам, и мы ответим в течение 24 часов. Вместе создадим интерьер вашей мечты.</p>
+                    <div class="contact-phone" id="contactPhoneDisplay"><a href="tel:+70000000000">+7 (000) 000-00-00</a></div>
+                    <div class="social-links" id="socialLinksContainer"></div>
+                </div>
+                <div class="contact-form reveal-right">
+                    <form id="contactForm" novalidate>
+                        <div class="form-group"><label for="formName">Ваше имя</label><input type="text" id="formName" placeholder="Анна" required /></div>
+                        <div class="form-group"><label for="formEmail">Email</label><input type="email" id="formEmail" placeholder="anna@example.com" required /></div>
+                        <div class="form-group"><label for="formMessage">Сообщение</label><textarea id="formMessage" placeholder="Расскажите о вашем проекте..." rows="4" required></textarea></div>
+                        <button type="submit">Отправить</button>
+                        <div class="form-success" id="formSuccess">✅ Спасибо! Мы свяжемся с вами в ближайшее время.</div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <span>© 2026 InteriorStudio — дизайн интерьеров</span>
+            <span><a href="#home">Главная</a> &middot; <a href="#portfolio">Работы</a> &middot; <a href="#about">О нас</a> &middot; <a href="#contact">Контакты</a></span>
+        </div>
+    </footer>
+
+    <div class="modal-overlay" id="workModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <div class="modal-image"><img id="modalImage" src="" alt="" /></div>
+            <span class="modal-category" id="modalCategory">Категория</span>
+            <h2 id="modalTitle">Название</h2>
+            <p class="modal-desc" id="modalDesc">Описание</p>
+        </div>
+    </div>
+</div>
+
+<!-- ===== ADMIN PAGE ===== -->
+<div id="admin-page">
+    <div class="container" style="max-width:900px;">
+        <div id="adminLoginBox" class="admin-login-box">
+            <h2>🔐 Вход в админку</h2>
+            <form id="adminLoginForm">
+                <label for="loginInput">Логин</label><input type="text" id="loginInput" placeholder="Введите логин" required />
+                <label for="passwordInput">Пароль</label><input type="password" id="passwordInput" placeholder="Введите пароль" required />
+                <button type="submit">Войти</button>
+                <div id="loginError" class="admin-error">Неверный логин или пароль</div>
+            </form>
+        </div>
+
+        <div id="adminDashboard" class="admin-dashboard" style="display:none;">
+            <div class="admin-top-bar">
+                <div class="admin-user">👤 Вы вошли как <span id="currentUserLogin">admin</span></div>
+                <div class="admin-actions">
+                    <a href="?admin=false" class="btn-back">← На сайт</a>
+                    <button class="btn-logout" id="adminLogoutBtn">Выйти</button>
+                </div>
+            </div>
+
+            <div class="admin-section">
+                <h3>📝 Редактировать тексты</h3>
+                <div style="display:flex;flex-direction:column;gap:10px;">
+                    <div><label style="font-weight:600;font-size:0.9rem;">Герой текст</label><textarea id="editHeroText" rows="3" style="width:100%;padding:8px 12px;border:1.5px solid #e8e0d8;border-radius:8px;font-size:0.95rem;min-height:80px;"></textarea></div>
+                    <div><label style="font-weight:600;font-size:0.9rem;">Подзаголовок портфолио</label><textarea id="editPortfolioSubtitle" rows="3" style="width:100%;padding:8px 12px;border:1.5px solid #e8e0d8;border-radius:8px;font-size:0.95rem;min-height:80px;"></textarea></div>
+                    <div><label style="font-weight:600;font-size:0.9rem;">Заголовок "О студии"</label><textarea id="editAboutTitle" rows="3" style="width:100%;padding:8px 12px;border:1.5px solid #e8e0d8;border-radius:8px;font-size:0.95rem;min-height:80px;"></textarea></div>
+                    <div><label style="font-weight:600;font-size:0.9rem;">Текст "О студии" (1)</label><textarea id="editAboutText1" rows="3" style="width:100%;padding:8px 12px;border:1.5px solid #e8e0d8;border-radius:8px;font-size:0.95rem;min-height:80px;"></textarea></div>
+                    <div><label style="font-weight:600;font-size:0.9rem;">Текст "О студии" (2)</label><textarea id="editAboutText2" rows="3" style="width:100%;padding:8px 12px;border:1.5px solid #e8e0d8;border-radius:8px;font-size:0.95rem;min-height:80px;"></textarea></div>
+                    <div><label style="font-weight:600;font-size:0.9rem;">Заголовок контактов</label><textarea id="editContactTitle" rows="3" style="width:100%;padding:8px 12px;border:1.5px solid #e8e0d8;border-radius:8px;font-size:0.95rem;min-height:80px;"></textarea></div>
+                    <div><label style="font-weight:600;font-size:0.9rem;">Текст контактов</label><textarea id="editContactText" rows="3" style="width:100%;padding:8px 12px;border:1.5px solid #e8e0d8;border-radius:8px;font-size:0.95rem;min-height:80px;"></textarea></div>
+                    <button id="saveTextsBtn" style="padding:12px;background:var(--primary);color:#fff;border:none;border-radius:10px;font-weight:600;cursor:pointer;margin-top:6px;">Сохранить тексты</button>
+                </div>
+            </div>
+
+            <div class="admin-section">
+                <h3>🖼️ Изображения</h3>
+                <div style="display:flex;flex-direction:column;gap:12px;">
+                    <div><label style="font-weight:600;font-size:0.9rem;">Герой (главное фото)</label>
+                        <div class="file-input-wrap">
+                            <input type="file" id="heroImageInput" accept="image/*" />
+                            <span class="or-text">или</span>
+                            <input type="url" id="heroImageUrl" placeholder="URL фото" style="flex:1;padding:8px 12px;border:1.5px solid #e8e0d8;border-radius:8px;" />
+                        </div>
+                    </div>
+                    <div><label style="font-weight:600;font-size:0.9rem;">Фото дизайнера (раздел "О студии")</label>
+                        <div class="file-input-wrap">
+                            <input type="file" id="aboutImageInput" accept="image/*" />
+                            <span class="or-text">или</span>
+                            <input type="url" id="aboutImageUrl" placeholder="URL фото" style="flex:1;padding:8px 12px;border:1.5px solid #e8e0d8;border-radius:8px;" />
+                        </div>
+                    </div>
+                    <button id="saveImagesBtn" style="padding:12px;background:var(--primary);color:#fff;border:none;border-radius:10px;font-weight:600;cursor:pointer;">Сохранить изображения</button>
+                </div>
+            </div>
+
+            <div class="admin-section">
+                <h3>📞 Контакты</h3>
+                <div style="display:flex;flex-direction:column;gap:12px;">
+                    <div><label style="font-weight:600;font-size:0.9rem;">Телефон</label><input type="text" id="editPhone" placeholder="+7 (000) 000-00-00" style="width:100%;padding:8px 12px;border:1.5px solid #e8e0d8;border-radius:8px;font-size:0.95rem;" /></div>
+                    <div><label style="font-weight:600;font-size:0.9rem;">Instagram (URL)</label><input type="url" id="editInstagram" placeholder="https://instagram.com/..." style="width:100%;padding:8px 12px;border:1.5px solid #e8e0d8;border-radius:8px;font-size:0.95rem;" /></div>
+                    <div><label style="font-weight:600;font-size:0.9rem;">VK (URL)</label><input type="url" id="editVk" placeholder="https://vk.com/..." style="width:100%;padding:8px 12px;border:1.5px solid #e8e0d8;border-radius:8px;font-size:0.95rem;" /></div>
+                    <div><label style="font-weight:600;font-size:0.9rem;">WhatsApp (URL)</label><input type="url" id="editWhatsapp" placeholder="https://wa.me/..." style="width:100%;padding:8px 12px;border:1.5px solid #e8e0d8;border-radius:8px;font-size:0.95rem;" /></div>
+                    <div><label style="font-weight:600;font-size:0.9rem;">Telegram (URL)</label><input type="url" id="editTelegram" placeholder="https://t.me/..." style="width:100%;padding:8px 12px;border:1.5px solid #e8e0d8;border-radius:8px;font-size:0.95rem;" /></div>
+                    <button id="saveContactsBtn" style="padding:12px;background:var(--primary);color:#fff;border:none;border-radius:10px;font-weight:600;cursor:pointer;">Сохранить контакты</button>
+                </div>
+            </div>
+
+            <div class="admin-section">
+                <h3>🏷️ Категории</h3>
+                <div id="categoryList" class="category-list"></div>
+                <div class="add-category-form">
+                    <input type="text" id="newCategoryInput" placeholder="Название новой категории" />
+                    <button id="addCategoryBtn">Добавить</button>
+                </div>
+            </div>
+
+            <div class="admin-section">
+                <h3>📂 Работы <span class="badge" id="adminItemCount">0</span></h3>
+                <div id="adminItemList"></div>
+                <div style="margin-top:16px;padding-top:16px;border-top:1.5px solid #eee;">
+                    <h4 style="font-size:0.95rem;margin-bottom:8px;">➕ Добавить работу</h4>
+                    <form id="adminItemForm" class="admin-form">
+                        <label>Название</label><input type="text" id="itemTitle" placeholder="Название проекта" required />
+                        <label>Категория</label><select id="itemCategory"></select>
+                        <label>Изображение</label>
+                        <div class="file-input-wrap">
+                            <input type="file" id="itemImageInput" accept="image/*" />
+                            <span class="or-text">или</span>
+                            <input type="url" id="itemImageUrl" placeholder="URL фото" style="flex:1;padding:8px 12px;border:1.5px solid #e8e0d8;border-radius:8px;" />
+                        </div>
+                        <div class="image-preview" id="itemImagePreview"></div>
+                        <label>Описание</label><textarea id="itemDesc" placeholder="Краткое описание проекта..." rows="3"></textarea>
+                        <input type="hidden" id="editItemId" value="" />
+                        <div class="form-actions">
+                            <button type="submit" class="btn-submit" id="itemSubmitBtn">Добавить</button>
+                            <button type="button" class="btn-cancel" id="itemCancelBtn">Отмена</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="admin-section">
+                <h3>🔑 Сменить логин и пароль</h3>
+                <div class="cred-form">
+                    <form id="credForm">
+                        <div class="form-row">
+                            <div><label>Новый логин</label><input type="text" id="newLogin" placeholder="Новый логин" required /></div>
+                            <div><label>Новый пароль</label><input type="password" id="newPassword" placeholder="Новый пароль" required /></div>
+                        </div>
+                        <div class="form-actions"><button type="submit">Сохранить</button></div>
+                        <div id="credSuccess" class="cred-success">✅ Учётные данные обновлены!</div>
+                    </form>
+                </div>
+            </div>
+
+            <div style="text-align:center;padding:16px 0 8px;border-top:1px solid #eee;margin-top:8px;">
+                <button id="resetDataBtn" style="padding:8px 20px;background:#e74c3c;color:#fff;border:none;border-radius:30px;font-size:0.8rem;cursor:pointer;">Сбросить демо-данные</button>
+                <p style="font-size:0.7rem;color:var(--text-light);margin-top:8px;">Все данные хранятся в localStorage вашего браузера</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<button id="scrollTopBtn" aria-label="Наверх">↑</button>
+
+<script>
+    // ============================================================
+    // SAFE STORAGE
+    // ============================================================
+    function safeStorage() {
+        var available = false;
+        try { localStorage.setItem('__test__', '1'); localStorage.removeItem('__test__'); available = true; } catch(e) {}
+        return {
+            get: function(k, fallback) { if(!available) return fallback; try { return localStorage.getItem(k); } catch(e) { return fallback; } },
+            set: function(k, v) { if(!available) return; try { localStorage.setItem(k, v); } catch(e) {} },
+            remove: function(k) { if(!available) return; try { localStorage.removeItem(k); } catch(e) {} },
+            getJSON: function(k, fallback) { try { var v = this.get(k); return v ? JSON.parse(v) : fallback; } catch(e) { return fallback; } },
+            setJSON: function(k, obj) { try { this.set(k, JSON.stringify(obj)); } catch(e) {} }
+        };
+    }
+    var storage = safeStorage();
+
+    // ============================================================
+    // DATA
+    // ============================================================
+    var DEFAULT_ITEMS = [
+        { id:1, title:'Современная квартира в ЖК "Небо"', category:'residential', image:'https://via.placeholder.com/400x300/d4c4b4/9a8a7a?text=Жилой+интерьер+1', description:'Минималистичный дизайн с акцентами из натурального дерева.' },
+        { id:2, title:'Офисное пространство для IT-компании', category:'office', image:'https://via.placeholder.com/400x300/d4c8bc/9a8a7a?text=Офисный+интерьер', description:'Открытое пространство с зонами для коллаборации.' },
+        { id:3, title:'Ресторан "Терраса"', category:'restaurant', image:'https://via.placeholder.com/400x300/dccfc4/9a8a7a?text=Ресторан', description:'Уютный интерьер с элементами бохо и живыми растениями.' },
+        { id:4, title:'Бутик дизайнерской одежды', category:'boutique', image:'https://via.placeholder.com/400x300/e0d4c8/9a8a7a?text=Бутик', description:'Элегантное пространство с золотыми акцентами.' },
+        { id:5, title:'Квартира-студия в скандинавском стиле', category:'residential', image:'https://via.placeholder.com/400x300/d8ccc0/9a8a7a?text=Скандинавский+стиль', description:'Светлые тона, натуральные материалы и функциональная планировка.' },
+        { id:6, title:'Коммерческое пространство для коворкинга', category:'commercial', image:'https://via.placeholder.com/400x300/d0c4b8/9a8a7a?text=Коворкинг', description:'Гибкое пространство для работы и встреч.' }
+    ];
+
+    var DEFAULT_TEXTS = {
+        heroText:'Превращаем пространства в искусство. Индивидуальный подход, современные решения и внимание к деталям — для вашего идеального дома.',
+        portfolioSubtitle:'Каждый проект — уникальная история, воплощённая в пространстве',
+        aboutTitle:'О студии',
+        aboutText1:'Мы — команда дизайнеров, которые создают пространства с характером. Наша философия — в гармонии эстетики и функциональности, в каждом проекте мы ищем уникальное решение, отражающее личность заказчика.',
+        aboutText2:'С 2015 года мы реализовали более 120 проектов по всей России: от уютных квартир до престижных коммерческих интерьеров.',
+        contactTitle:'Свяжитесь с нами',
+        contactText:'Готовы обсудить ваш проект? Напишите нам, и мы ответим в течение 24 часов. Вместе создадим интерьер вашей мечты.',
+        statProjects:'120+',
+        statYears:'9',
+        statClients:'85+'
+    };
+
+    var DEFAULT_CATEGORIES = [
+        { id:'residential', label:'Жилые интерьеры' },
+        { id:'commercial', label:'Коммерческие' },
+        { id:'office', label:'Офисные' },
+        { id:'restaurant', label:'Рестораны' },
+        { id:'boutique', label:'Бутики' }
+    ];
+
+    var DEFAULT_CONTACTS = { phone:'+7 (000) 000-00-00', instagram:'', vk:'', whatsapp:'', telegram:'' };
+    var DEFAULT_CRED = { login:'admin', password:'admin' };
+
+    function loadItems() { var d = storage.getJSON('portfolio_items', null); return d && d.length ? d : (storage.setJSON('portfolio_items', DEFAULT_ITEMS), [].concat(DEFAULT_ITEMS)); }
+    function saveItems(i) { storage.setJSON('portfolio_items', i); }
+    function loadTexts() { var d = storage.getJSON('portfolio_texts', null); if(d && typeof d==='object') return d; storage.setJSON('portfolio_texts', DEFAULT_TEXTS); return Object.assign({}, DEFAULT_TEXTS); }
+    function saveTexts(t) { storage.setJSON('portfolio_texts', t); }
+    function loadCategories() { var d = storage.getJSON('portfolio_categories', null); return d && d.length ? d : (storage.setJSON('portfolio_categories', DEFAULT_CATEGORIES), [].concat(DEFAULT_CATEGORIES)); }
+    function saveCategories(c) { storage.setJSON('portfolio_categories', c); }
+    function loadContacts() { var d = storage.getJSON('portfolio_contacts', null); return d && typeof d==='object' ? d : (storage.setJSON('portfolio_contacts', DEFAULT_CONTACTS), Object.assign({}, DEFAULT_CONTACTS)); }
+    function saveContacts(c) { storage.setJSON('portfolio_contacts', c); }
+    function loadCredentials() { var d = storage.getJSON('admin_credentials', null); return d && typeof d==='object' ? d : (storage.setJSON('admin_credentials', DEFAULT_CRED), Object.assign({}, DEFAULT_CRED)); }
+    function saveCredentials(c) { storage.setJSON('admin_credentials', c); }
+    function loadHeroImage() { return storage.get('hero_image',''); }
+    function saveHeroImage(s) { storage.set('hero_image', s); }
+    function loadAboutImage() { return storage.get('about_image',''); }
+    function saveAboutImage(s) { storage.set('about_image', s); }
+
+    var items = loadItems();
+    var texts = loadTexts();
+    var categories = loadCategories();
+    var contacts = loadContacts();
+    var currentFilter = 'all';
+
+    // ============================================================
+    // RENDER
+    // ============================================================
+    function renderFilters() {
+        var bar = document.getElementById('filterBar');
+        var allCat = { id:'all', label:'Все' };
+        var cats = [allCat].concat(categories);
+        bar.innerHTML = cats.map(function(c){ return '<button class="filter-btn '+(c.id===currentFilter?'active':'')+'" data-filter="'+c.id+'">'+c.label+'</button>'; }).join('');
+        bar.querySelectorAll('.filter-btn').forEach(function(btn){
+            btn.addEventListener('click', function(){
+                currentFilter = btn.dataset.filter;
+                renderFilters();
+                renderPortfolio();
+            });
+        });
+    }
+
+    function renderPortfolio() {
+        var grid = document.getElementById('portfolioGrid');
+        var filtered = currentFilter==='all' ? items : items.filter(function(i){ return i.category===currentFilter; });
+        if(!filtered.length){ grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:60px 0;color:var(--text-light);">Нет работ в этой категории</div>'; return; }
+        var catMap = {}; categories.forEach(function(c){ catMap[c.id]=c.label; });
+        grid.innerHTML = filtered.map(function(item){
+            return '<div class="portfolio-item" data-id="'+item.id+'">'+
+                '<div class="image-wrap"><img src="'+item.image+'" alt="'+item.title+'" loading="lazy" /><span class="category-badge">'+(catMap[item.category]||item.category)+'</span></div>'+
+                '<div class="info"><h3>'+item.title+'</h3><p>'+(item.description||'')+'</p></div>'+
+                '</div>';
+        }).join('');
+        grid.querySelectorAll('.portfolio-item').forEach(function(el){
+            el.addEventListener('click', function(){
+                var id = parseInt(el.dataset.id);
+                var item = items.filter(function(i){ return i.id===id; })[0];
+                if(item) openModal(item);
+            });
+        });
+    }
+
+    function renderTextsOnPublic() {
+        var map = {
+            'hero-text': texts.heroText || DEFAULT_TEXTS.heroText,
+            'portfolio-subtitle': texts.portfolioSubtitle || DEFAULT_TEXTS.portfolioSubtitle,
+            'about-title': texts.aboutTitle || DEFAULT_TEXTS.aboutTitle,
+            'about-text-1': texts.aboutText1 || DEFAULT_TEXTS.aboutText1,
+            'about-text-2': texts.aboutText2 || DEFAULT_TEXTS.aboutText2,
+            'contact-title': texts.contactTitle || DEFAULT_TEXTS.contactTitle,
+            'contact-text': texts.contactText || DEFAULT_TEXTS.contactText,
+        };
+        document.querySelectorAll('[data-editable]').forEach(function(el){
+            var key = el.dataset.editable;
+            if(map[key] !== undefined) el.textContent = map[key];
+        });
+        document.querySelector('[data-editable="stat-projects"]').textContent = texts.statProjects || DEFAULT_TEXTS.statProjects;
+        document.querySelector('[data-editable="stat-years"]').textContent = texts.statYears || DEFAULT_TEXTS.statYears;
+        document.querySelector('[data-editable="stat-clients"]').textContent = texts.statClients || DEFAULT_TEXTS.statClients;
+    }
+
+    function renderSocialLinks() {
+        var container = document.getElementById('socialLinksContainer');
+        var socials = [
+            { id:'instagram', label:'Instagram', icon:'<svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>' },
+            { id:'vk', label:'VK', icon:'<svg viewBox="0 0 24 24"><path d="M11.5 3.5C9.3 3.5 7.7 5.1 7.7 7.3v2.2H5.5v3.4h2.2v7.2h3.4v-7.2h2.8l.5-3.4h-3.3V7.3c0-.8.6-1.4 1.4-1.4h2.1V3.5h-2.1z"/></svg>' },
+            { id:'whatsapp', label:'WhatsApp', icon:'<svg viewBox="0 0 24 24"><path d="M12.032 21.965c-1.854 0-3.664-.5-5.246-1.432l-3.744 1.177 1.206-3.684A9.982 9.982 0 012.02 12.012C2.02 6.498 6.518 2 12.032 2s10.012 4.498 10.012 10.012c0 5.514-4.498 9.953-10.012 9.953zM8.478 7.63c-.302.694-.514 1.53-.282 2.354.206.724.874 1.682 1.94 2.734 1.314 1.286 2.484 1.926 3.282 2.15.758.212 1.47.112 2.03-.326.55-.432.748-1.026.814-1.382.062-.34.012-.496-.174-.722-.186-.228-.54-.556-.678-.686-.14-.13-.276-.162-.428-.056-.152.104-.628.778-.806.942-.166.154-.318.174-.556.02-.24-.154-1.014-.426-1.93-1.262-.714-.65-1.188-1.386-1.324-1.62-.138-.236-.014-.348.104-.46.106-.104.238-.274.354-.41.116-.138.156-.232.232-.388.076-.154.04-.29-.02-.404-.058-.114-.522-1.328-.708-1.802-.186-.474-.38-.398-.522-.402-.134-.004-.286-.006-.438-.006-.152 0-.398.058-.608.276-.21.218-.8.824-.8 2.008 0 1.184.81 2.316.922 2.476.112.16 1.594 2.542 3.876 3.314 2.282.772 2.282.514 2.696.48.414-.034 1.338-.574 1.526-1.126.188-.552.188-1.024.132-1.122-.056-.098-.208-.16-.436-.276-.228-.116-1.35-.684-1.558-.762-.208-.076-.36-.116-.512.116-.152.232-.594.762-.728.916-.134.154-.274.176-.502.06-.228-.116-.964-.386-1.838-1.186-.678-.62-1.132-1.384-1.264-1.618-.132-.234-.014-.364.1-.48.102-.104.226-.274.34-.416.114-.142.152-.232.214-.386.062-.154.03-.294-.016-.4-.046-.106-.498-1.25-.686-1.712-.174-.436-.35-.37-.478-.376-.118-.006-.26-.008-.398-.008z"/></svg>' },
+            { id:'telegram', label:'Telegram', icon:'<svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0h-.056zm5.468 7.246c-.184.77-1.004 4.576-1.416 6.072-.18.65-.53.868-.868.89-.708.048-1.252-.468-1.94-.92-.868-.57-1.36-.928-2.204-1.488-.976-.646-.342-1.002.212-1.584.146-.152 2.676-2.452 2.726-2.66.006-.028.012-.136-.05-.192-.062-.056-.156-.036-.222-.02-.094.02-1.586 1.008-4.476 2.956-.424.29-.808.43-1.152.422-.38-.008-1.108-.214-1.65-.392-.68-.222-1.218-.34-1.17-.722.024-.198.298-.402.82-.61 2.384-1.04 4.272-1.724 5.66-2.052 2.696-.634 3.256-.744 3.622-.744.082 0 .266.018.386.13.1.094.126.224.138.328.016.14.012.334.002.47z"/></svg>' }
+        ];
+        container.innerHTML = socials.map(function(s){
+            var url = contacts[s.id] || '#';
+            return '<a href="'+url+'" aria-label="'+s.label+'" title="'+s.label+'" target="_blank" rel="noopener">'+s.icon+'</a>';
+        }).join('');
+        var phoneDisplay = document.getElementById('contactPhoneDisplay');
+        var phoneLink = phoneDisplay.querySelector('a');
+        if(phoneLink){
+            var phone = contacts.phone || '+7 (000) 000-00-00';
+            phoneLink.href = 'tel:'+phone.replace(/\s/g,'').replace(/[()\-]/g,'');
+            phoneLink.textContent = phone;
+        }
+        document.querySelectorAll('.nav-socials .social-link').forEach(function(link){
+            var social = link.dataset.social;
+            if(social && contacts[social]) link.href = contacts[social];
+        });
+    }
+
+    function restoreImages() {
+        var hero = loadHeroImage();
+        if(hero) document.getElementById('heroImage').src = hero;
+        var about = loadAboutImage();
+        if(about) document.getElementById('aboutImage').src = about;
+    }
+
+    function openModal(item) {
+        var modal = document.getElementById('workModal');
+        document.getElementById('modalImage').src = item.image;
+        var catMap = {}; categories.forEach(function(c){ catMap[c.id]=c.label; });
+        document.getElementById('modalCategory').textContent = catMap[item.category] || item.category;
+        document.getElementById('modalTitle').textContent = item.title;
+        document.getElementById('modalDesc').textContent = item.description || '';
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
+
+    document.getElementById('modalClose').addEventListener('click', function(){ closeModal(); });
+    document.getElementById('workModal').addEventListener('click', function(e){ if(e.target===e.currentTarget) closeModal(); });
+    document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeModal(); });
+    function closeModal(){ document.getElementById('workModal').classList.remove('open'); document.body.style.overflow = ''; }
+
+    // ============================================================
+    // ADMIN
+    // ============================================================
+    function renderAdminItems() {
+        var list = document.getElementById('adminItemList');
+        var count = document.getElementById('adminItemCount');
+        if(!items.length){ list.innerHTML='<div class="empty-state">Нет добавленных работ</div>'; count.textContent='0'; return; }
+        count.textContent = items.length;
+        var catMap = {}; categories.forEach(function(c){ catMap[c.id]=c.label; });
+        list.innerHTML = items.map(function(item){
+            return '<div class="admin-item" data-id="'+item.id+'">'+
+                '<img class="thumb" src="'+item.image+'" alt="'+item.title+'" />'+
+                '<div class="info"><div class="title">'+item.title+'</div><div class="cat">'+(catMap[item.category]||item.category)+'</div></div>'+
+                '<div class="actions"><button class="edit-btn" data-id="'+item.id+'">✎</button><button class="del-btn" data-id="'+item.id+'">✕</button></div>'+
+                '</div>';
+        }).join('');
+        list.querySelectorAll('.edit-btn').forEach(function(btn){ btn.addEventListener('click', function(){ var id = parseInt(btn.dataset.id); editItem(id); }); });
+        list.querySelectorAll('.del-btn').forEach(function(btn){ btn.addEventListener('click', function(){ var id = parseInt(btn.dataset.id); if(confirm('Удалить работу?')){ items = items.filter(function(i){ return i.id!==id; }); saveItems(items); renderAllPublic(); renderAdminItems(); syncAdminForm(); } }); });
+    }
+
+    var editingId = null;
+    function syncAdminForm() { document.getElementById('adminItemForm').reset(); document.getElementById('editItemId').value=''; document.getElementById('itemSubmitBtn').textContent='Добавить'; document.getElementById('itemImagePreview').innerHTML=''; editingId=null; }
+    function editItem(id) {
+        var item = items.filter(function(i){ return i.id===id; })[0];
+        if(!item) return;
+        editingId = id;
+        document.getElementById('editItemId').value = id;
+        document.getElementById('itemTitle').value = item.title;
+        document.getElementById('itemCategory').value = item.category;
+        document.getElementById('itemDesc').value = item.description || '';
+        document.getElementById('itemSubmitBtn').textContent = 'Сохранить';
+        var preview = document.getElementById('itemImagePreview');
+        preview.innerHTML = '<img src="'+item.image+'" alt="preview" />';
+        document.getElementById('itemImageInput').value = '';
+        document.getElementById('itemImageUrl').value = '';
+        document.querySelector('.admin-section:last-child').scrollIntoView({ behavior:'smooth', block:'center' });
+    }
+    document.getElementById('itemCancelBtn').addEventListener('click', syncAdminForm);
+    document.getElementById('adminItemForm').addEventListener('submit', function(e){
+        e.preventDefault();
+        var title = document.getElementById('itemTitle').value.trim();
+        var category = document.getElementById('itemCategory').value;
+        var desc = document.getElementById('itemDesc').value.trim();
+        var fileInput = document.getElementById('itemImageInput');
+        var urlInput = document.getElementById('itemImageUrl');
+        var editId = document.getElementById('editItemId').value;
+        var image = '';
+        if(fileInput.files && fileInput.files[0]){
+            var reader = new FileReader();
+            reader.onload = function(ev){ image = ev.target.result; saveItem(title, category, desc, image, editId); };
+            reader.readAsDataURL(fileInput.files[0]);
+            return;
+        } else if(urlInput.value.trim()){ image = urlInput.value.trim(); }
+        else { alert('Пожалуйста, выберите изображение или укажите URL.'); return; }
+        saveItem(title, category, desc, image, editId);
+    });
+    function saveItem(title, category, desc, image, editId){
+        if(editId){
+            var idx = -1;
+            for(var i=0; i<items.length; i++){ if(items[i].id === parseInt(editId)){ idx=i; break; } }
+            if(idx!==-1) items[idx] = { id:items[idx].id, title:title, category:category, description:desc, image:image };
+        } else {
+            var newId = items.length ? Math.max.apply(null, items.map(function(i){ return i.id; })) + 1 : 1;
+            items.push({ id:newId, title:title, category:category, description:desc, image:image });
+        }
+        saveItems(items);
+        renderAllPublic();
+        renderAdminItems();
+        syncAdminForm();
+        alert(editId ? 'Работа обновлена!' : 'Работа добавлена!');
+    }
+
+    document.getElementById('itemImageInput').addEventListener('change', function(){
+        var preview = document.getElementById('itemImagePreview');
+        if(this.files && this.files[0]){
+            var reader = new FileReader();
+            reader.onload = function(ev){ preview.innerHTML = '<img src="'+ev.target.result+'" alt="preview" />'; };
+            reader.readAsDataURL(this.files[0]);
+        }
+    });
+    document.getElementById('itemImageUrl').addEventListener('input', function(){
+        var preview = document.getElementById('itemImagePreview');
+        if(this.value.trim()){ preview.innerHTML = '<img src="'+this.value.trim()+'" alt="preview" onerror="this.style.display=\'none\'" />'; }
+        else { preview.innerHTML = ''; }
+    });
+
+    function syncTextInputs(){
+        document.getElementById('editHeroText').value = texts.heroText || DEFAULT_TEXTS.heroText;
+        document.getElementById('editPortfolioSubtitle').value = texts.portfolioSubtitle || DEFAULT_TEXTS.portfolioSubtitle;
+        document.getElementById('editAboutTitle').value = texts.aboutTitle || DEFAULT_TEXTS.aboutTitle;
+        document.getElementById('editAboutText1').value = texts.aboutText1 || DEFAULT_TEXTS.aboutText1;
+        document.getElementById('editAboutText2').value = texts.aboutText2 || DEFAULT_TEXTS.aboutText2;
+        document.getElementById('editContactTitle').value = texts.contactTitle || DEFAULT_TEXTS.contactTitle;
+        document.getElementById('editContactText').value = texts.contactText || DEFAULT_TEXTS.contactText;
+    }
+    document.getElementById('saveTextsBtn').addEventListener('click', function(){
+        texts.heroText = document.getElementById('editHeroText').value.trim() || DEFAULT_TEXTS.heroText;
+        texts.portfolioSubtitle = document.getElementById('editPortfolioSubtitle').value.trim() || DEFAULT_TEXTS.portfolioSubtitle;
+        texts.aboutTitle = document.getElementById('editAboutTitle').value.trim() || DEFAULT_TEXTS.aboutTitle;
+        texts.aboutText1 = document.getElementById('editAboutText1').value.trim() || DEFAULT_TEXTS.aboutText1;
+        texts.aboutText2 = document.getElementById('editAboutText2').value.trim() || DEFAULT_TEXTS.aboutText2;
+        texts.contactTitle = document.getElementById('editContactTitle').value.trim() || DEFAULT_TEXTS.contactTitle;
+        texts.contactText = document.getElementById('editContactText').value.trim() || DEFAULT_TEXTS.contactText;
+        saveTexts(texts);
+        renderTextsOnPublic();
+        alert('Тексты сохранены!');
+    });
+
+    function setHeroImage(src){ document.getElementById('heroImage').src = src; saveHeroImage(src); }
+    function setAboutImage(src){ document.getElementById('aboutImage').src = src; saveAboutImage(src); }
+    document.getElementById('saveImagesBtn').addEventListener('click', function(){
+        var heroFile = document.getElementById('heroImageInput').files[0];
+        var heroUrl = document.getElementById('heroImageUrl').value.trim();
+        if(heroFile){ var r = new FileReader(); r.onload=function(ev){ setHeroImage(ev.target.result); document.getElementById('heroImageInput').value=''; document.getElementById('heroImageUrl').value=''; alert('Изображение героя обновлено!'); }; r.readAsDataURL(heroFile); return; }
+        else if(heroUrl){ setHeroImage(heroUrl); document.getElementById('heroImageInput').value=''; document.getElementById('heroImageUrl').value=''; }
+
+        var aboutFile = document.getElementById('aboutImageInput').files[0];
+        var aboutUrl = document.getElementById('aboutImageUrl').value.trim();
+        if(aboutFile){ var r2 = new FileReader(); r2.onload=function(ev){ setAboutImage(ev.target.result); document.getElementById('aboutImageInput').value=''; document.getElementById('aboutImageUrl').value=''; alert('Фото дизайнера обновлено!'); }; r2.readAsDataURL(aboutFile); return; }
+        else if(aboutUrl){ setAboutImage(aboutUrl); document.getElementById('aboutImageInput').value=''; document.getElementById('aboutImageUrl').value=''; }
+        alert('Изображения обновлены!');
+    });
+
+    function syncContactsInputs(){
+        document.getElementById('editPhone').value = contacts.phone || '';
+        document.getElementById('editInstagram').value = contacts.instagram || '';
+        document.getElementById('editVk').value = contacts.vk || '';
+        document.getElementById('editWhatsapp').value = contacts.whatsapp || '';
+        document.getElementById('editTelegram').value = contacts.telegram || '';
+    }
+    document.getElementById('saveContactsBtn').addEventListener('click', function(){
+        contacts.phone = document.getElementById('editPhone').value.trim() || '+7 (000) 000-00-00';
+        contacts.instagram = document.getElementById('editInstagram').value.trim();
+        contacts.vk = document.getElementById('editVk').value.trim();
+        contacts.whatsapp = document.getElementById('editWhatsapp').value.trim();
+        contacts.telegram = document.getElementById('editTelegram').value.trim();
+        saveContacts(contacts);
+        renderSocialLinks();
+        alert('Контакты сохранены!');
+    });
+
+    function renderCategories(){
+        var container = document.getElementById('categoryList');
+        if(!categories.length){ container.innerHTML='<div class="empty-state">Нет категорий</div>'; return; }
+        container.innerHTML = categories.map(function(cat){
+            return '<div class="category-item" data-id="'+cat.id+'">'+
+                '<input type="text" value="'+cat.label+'" data-id="'+cat.id+'" class="cat-label-input" />'+
+                '<button class="del-cat" data-id="'+cat.id+'">✕</button>'+
+                '</div>';
+        }).join('');
+        container.querySelectorAll('.cat-label-input').forEach(function(inp){
+            inp.addEventListener('change', function(){
+                var id = this.dataset.id;
+                var label = this.value.trim();
+                if(!label){ alert('Название не может быть пустым'); var c = categories.filter(function(c){ return c.id===id; })[0]; this.value = c ? c.label : ''; return; }
+                var cat = categories.filter(function(c){ return c.id===id; })[0];
+                if(cat){ cat.label = label; saveCategories(categories); renderAllPublic(); renderAdminCategoriesSelect(); renderAdminItems(); renderCategories(); }
+            });
+        });
+        container.querySelectorAll('.del-cat').forEach(function(btn){
+            btn.addEventListener('click', function(){
+                var id = this.dataset.id;
+                var used = items.some(function(item){ return item.category===id; });
+                if(used){ alert('Невозможно удалить категорию, она используется в работах.'); return; }
+                if(confirm('Удалить категорию?')){ categories = categories.filter(function(c){ return c.id!==id; }); saveCategories(categories); renderAllPublic(); renderAdminCategoriesSelect(); renderAdminItems(); renderCategories(); }
+            });
+        });
+    }
+    document.getElementById('addCategoryBtn').addEventListener('click', function(){
+        var input = document.getElementById('newCategoryInput');
+        var label = input.value.trim();
+        if(!label){ alert('Введите название категории'); return; }
+        if(categories.some(function(c){ return c.label.toLowerCase()===label.toLowerCase(); })){ alert('Такая категория уже существует'); return; }
+        var id = label.toLowerCase().replace(/\s+/g,'_') + '_' + Date.now();
+        categories.push({ id:id, label:label });
+        saveCategories(categories);
+        input.value = '';
+        renderAllPublic();
+        renderAdminCategoriesSelect();
+        renderAdminItems();
+        renderCategories();
+    });
+    function renderAdminCategoriesSelect(){
+        var select = document.getElementById('itemCategory');
+        if(!select) return;
+        select.innerHTML = categories.map(function(c){ return '<option value="'+c.id+'">'+c.label+'</option>'; }).join('');
+    }
+
+    document.getElementById('credForm').addEventListener('submit', function(e){
+        e.preventDefault();
+        var newLogin = document.getElementById('newLogin').value.trim();
+        var newPassword = document.getElementById('newPassword').value.trim();
+        if(!newLogin || !newPassword){ alert('Заполните оба поля'); return; }
+        var cred = loadCredentials();
+        cred.login = newLogin;
+        cred.password = newPassword;
+        saveCredentials(cred);
+        document.getElementById('credSuccess').classList.add('show');
+        document.getElementById('currentUserLogin').textContent = newLogin;
+        setTimeout(function(){ document.getElementById('credSuccess').classList.remove('show'); }, 4000);
+        document.getElementById('credForm').reset();
+    });
+
+    function isLoggedIn(){ return sessionStorage.getItem('admin_logged') === 'true'; }
+    function setLoggedIn(status){ sessionStorage.setItem('admin_logged', status ? 'true' : 'false'); }
+    function getSavedLogin(){ return storage.get('admin_last_login', ''); }
+    function setSavedLogin(login){ storage.set('admin_last_login', login); }
+
+    function showLoginBox(){
+        document.getElementById('adminLoginBox').style.display = 'block';
+        document.getElementById('adminDashboard').style.display = 'none';
+        var saved = getSavedLogin();
+        document.getElementById('loginInput').value = saved || '';
+        document.getElementById('passwordInput').value = '';
+        document.getElementById('loginError').classList.remove('show');
+    }
+    function showDashboard(){
+        document.getElementById('adminLoginBox').style.display = 'none';
+        document.getElementById('adminDashboard').style.display = 'block';
+        var cred = loadCredentials();
+        document.getElementById('currentUserLogin').textContent = cred.login;
+        renderAdminItems();
+        syncTextInputs();
+        syncContactsInputs();
+        renderCategories();
+        renderAdminCategoriesSelect();
+    }
+    document.getElementById('adminLoginForm').addEventListener('submit', function(e){
+        e.preventDefault();
+        var login = document.getElementById('loginInput').value.trim();
+        var password = document.getElementById('passwordInput').value.trim();
+        var cred = loadCredentials();
+        if(login === cred.login && password === cred.password){
+            setLoggedIn(true);
+            setSavedLogin(login);
+            showDashboard();
+            document.getElementById('loginError').classList.remove('show');
+        } else {
+            document.getElementById('loginError').classList.add('show');
+        }
+    });
+    document.getElementById('adminLogoutBtn').addEventListener('click', function(){
+        setLoggedIn(false);
+        showLoginBox();
+        document.getElementById('adminLoginForm').reset();
+        document.getElementById('loginError').classList.remove('show');
+        var saved = getSavedLogin();
+        if(saved) document.getElementById('loginInput').value = saved;
+    });
+
+    document.getElementById('resetDataBtn').addEventListener('click', function(){
+        if(confirm('Сбросить все данные к демо-версии?')){
+            items = [].concat(DEFAULT_ITEMS);
+            texts = Object.assign({}, DEFAULT_TEXTS);
+            categories = [].concat(DEFAULT_CATEGORIES);
+            contacts = Object.assign({}, DEFAULT_CONTACTS);
+            saveItems(items);
+            saveTexts(texts);
+            saveCategories(categories);
+            saveContacts(contacts);
+            localStorage.removeItem('hero_image');
+            localStorage.removeItem('about_image');
+            document.getElementById('heroImage').src = 'https://via.placeholder.com/500x550/e8ddd0/9a8a7a?text=Интерьер';
+            document.getElementById('aboutImage').src = 'https://via.placeholder.com/600x450/e8ddd0/9a8a7a?text=Дизайнер';
+            renderAllPublic();
+            renderAdminItems();
+            syncTextInputs();
+            syncContactsInputs();
+            renderCategories();
+            renderAdminCategoriesSelect();
+            alert('Данные сброшены');
+        }
+    });
+
+    function renderAllPublic(){
+        renderFilters();
+        renderPortfolio();
+        renderTextsOnPublic();
+        renderSocialLinks();
+        restoreImages();
+    }
+
+    document.getElementById('contactForm').addEventListener('submit', function(e){
+        e.preventDefault();
+        var name = document.getElementById('formName').value.trim();
+        var email = document.getElementById('formEmail').value.trim();
+        var message = document.getElementById('formMessage').value.trim();
+        if(name && email && message){
+            document.getElementById('formSuccess').classList.add('show');
+            document.getElementById('contactForm').reset();
+            setTimeout(function(){ document.getElementById('formSuccess').classList.remove('show'); }, 5000);
+        } else { alert('Пожалуйста, заполните все поля.'); }
+    });
+
+    function initReveal(){
+        var observer = new IntersectionObserver(function(entries){
+            entries.forEach(function(entry){ if(entry.isIntersecting) entry.target.classList.add('visible'); });
+        }, { threshold:0.12, rootMargin:'0px 0px -40px 0px' });
+        document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(function(el){ observer.observe(el); });
+    }
+
+    var scrollBtn = document.getElementById('scrollTopBtn');
+    window.addEventListener('scroll', function(){
+        if(window.scrollY > 300) scrollBtn.classList.add('visible');
+        else scrollBtn.classList.remove('visible');
+    });
+    scrollBtn.addEventListener('click', function(){ window.scrollTo({ top:0, behavior:'smooth' }); });
+
+    document.querySelectorAll('.social-links a, .nav-socials a').forEach(function(link){
+        link.addEventListener('click', function(e){
+            if(link.getAttribute('href') === '#' || !link.href || link.href === '#'){
+                e.preventDefault();
+                var label = link.getAttribute('aria-label') || 'соцсеть';
+                alert('Ссылка на '+label+' (добавьте URL в админке)');
+            }
+        });
+    });
+
+    function route(){
+        var params = new URLSearchParams(window.location.search);
+        var adminMode = params.get('admin') === 'true';
+        if(adminMode){
+            document.body.classList.add('admin-mode');
+            if(isLoggedIn()) showDashboard();
+            else showLoginBox();
+        } else {
+            document.body.classList.remove('admin-mode');
+            renderAllPublic();
+            initReveal();
+        }
+    }
+    window.addEventListener('popstate', route);
+
+    document.addEventListener('DOMContentLoaded', function(){ route(); console.log('✅ Сайт загружен (облегчённая версия)'); });
+    if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', function(){}); } else { route(); }
+</script>
+
+</body>
+</html>
